@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sang | Gaming Hub</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
+
+  <style>
+    body {
+      background-color: black;
+    }
+
+    .navbar {
+      background-color: #0f1623 !important;
+      border-bottom: 2px solid #f0b429;
+      position: sticky; 
+      top: 0; 
+      z-index: 1050;
+    }
+
+    .site-header {
+      background-color: #0f1623;
+      border-bottom: 1px solid #1e2d47;
+    }
+
+    .section-col {
+      background-color: #151d2e;
+      border: 1px solid #1e2d47;
+      border-radius: 10px;
+      padding: 1.25rem;
+      height: 100%;
+    }
+
+    .section-head {
+      color: #f0b429;
+      border-bottom: 1px solid #1e2d47;
+      padding-bottom: 0.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .btn-hero {
+      width: 200px;
+      background-color: #151d2e;
+      border: 1px solid #1e2d47;
+      color: #cdd6f4;
+      text-align: left;
+    }
+
+    .btn-hero:hover {
+      border-color: #f0b429;
+      border: 1px solid #f0b429;
+
+    }
+
+    .carousel-item img {
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .accordion-item {
+      background-color: #151d2e;
+      border: 1px solid #1e2d47;
+      margin-bottom: 5px;
+    }
+
+    .accordion-button {
+      background-color: #151d2e !important;
+      color: #cdd6f4 !important;
+      padding: 0.75rem 1.25rem;
+    }
+
+    .accordion-button:not(.collapsed) {
+      background-color: #1e3a2a !important;
+      color: #f0b429 !important;
+    }
+
+    .accordion-body {
+      background-color: #0f1623;
+      color: #cdd6f4;
+    }
+
+    .site-footer {
+      background-color: #0f1623;
+      border-top: 1px solid #1e2d47;
+    }
+  </style>
+</head>
+<body class="bg-dark text-light">
+
+  <div class="offcanvas offcanvas-start text-bg-dark" tabindex="-1" id="sidebarMenu">
+    <div class="offcanvas-header border-bottom border-secondary">
+      <h5 class="offcanvas-title text-warning">
+        <i class="bi bi-controller me-2"></i>Sang's MLBB Hub
+      </h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+      <ul class="list-group list-group-flush mb-4">
+        <li class="list-group-item bg-transparent text-light border-secondary">
+          <a href="#heroes" class="text-light text-decoration-none" data-bs-dismiss="offcanvas">
+            <i class="bi bi-person-fill me-2 text-info"></i>My Heroes
+          </a>
+        </li>
+        <li class="list-group-item bg-transparent text-light border-secondary">
+          <a href="#highlights" class="text-light text-decoration-none" data-bs-dismiss="offcanvas">
+            <i class="bi bi-images me-2 text-info"></i>Highlights
+          </a>
+        </li>
+        <li class="list-group-item bg-transparent text-light border-secondary">
+          <a href="#strategy" class="text-light text-decoration-none" data-bs-dismiss="offcanvas">
+            <i class="bi bi-lightning-fill me-2 text-info"></i>Strategy
+          </a>
+        </li>
+        <li class="list-group-item bg-transparent text-light border-secondary">
+          <a href="#connect" class="text-light text-decoration-none" data-bs-dismiss="offcanvas">
+            <i class="bi bi-envelope-fill me-2 text-info"></i>Connect
+          </a>
+        </li>
+      </ul>
+    
+    </div>
+  </div>
+
+  <nav class="navbar navbar-dark bg-black border-bottom border-warning px-3">
+    <div class="d-flex align-items-center gap-3">
+      <button class="btn btn-outline-warning btn-sm"
+        data-bs-toggle="offcanvas" data-bs-target="#sidebarMenu">
+        <i class="bi bi-layout-sidebar"></i> Menu
+      </button>
+      <span class="navbar-brand fw-bold text-warning mb-0">
+        <i class="bi bi-controller me-2"></i>Sang's Gaming Hub
+      </span>
+    </div>
+  </nav>
+
+  <div class="site-header text-center py-5">
+    <h1 class="text-white fw-bold">Sang's MLBB Hub</h1>
+    <p class="text-secondary">Strategy, heroes and gameplay from a Mythic-ranked Jungle main.</p>
+    <span class="badge bg-warning text-dark me-1"><i class="bi bi-trophy-fill me-1"></i>Mythic Rank</span>
+    <span class="badge bg-info text-dark me-1"><i class="bi bi-lightning-fill me-1"></i>Jungle/Core</span>
+    <span class="badge bg-danger me-1"><i class="bi bi-controller me-1"></i>MLBB</span>
+  </div>
+
+  <div class="container-xl py-4">
+    <div class="row g-4">
+
+      <div class="col-12 col-md-3" id="heroes">
+        <div class="section-col">
+        <h5 class="section-head">
+          <i class="bi bi-person-badge-fill me-1"></i>My Hero Picks
+        </h5>
+
+        <button type="button" class="btn btn-warning btn-hero d-block mb-3"
+          data-bs-toggle="modal" data-bs-target="#aboutModal" style="width: 230px; background-color: #f0b429;">
+          <i class="bi bi-journal-text me-1"></i>About Me
+        </button>
+
+        <button class="btn btn-outline-light btn-hero d-block mb-2"
+          data-bs-container="body" data-bs-toggle="popover"
+          data-bs-placement="right" title="Soyou"
+          data-bs-content="Sang's top pick. Fast burst damage and strong 1v1, best used to invade early and snowball a gold lead.">
+          <i class="bi bi-lightning-charge-fill me-1 text-info"></i>  Soyou
+        </button>
+
+        <button class="btn btn-outline-light btn-hero d-block mb-2"
+          data-bs-container="body" data-bs-toggle="popover"
+          data-bs-placement="right" title="Lancelot"
+          data-bs-content="Combo-based assassin. Great for solo carry when ahead in gold, high skill ceiling, high reward.">
+          <i class="bi bi-shield-shaded me-1 text-info"></i>  Lancelot
+        </button>
+
+        <button class="btn btn-outline-light btn-hero d-block mb-2"
+          data-bs-container="body" data-bs-toggle="popover"
+          data-bs-placement="right" title="Fredrinn"
+          data-bs-content="Tanky assassin hybrid. Pick Fredrinn when the team needs a frontliner that still has kill threat.">
+          <i class="bi bi-fire me-1 text-info"></i>  Fredrinn
+        </button>
+
+        <button class="btn btn-outline-light btn-hero d-block mb-2"
+          data-bs-container="body" data-bs-toggle="popover"
+          data-bs-placement="right" title="Saber"
+          data-bs-content="Classic single-target eliminator. Saber's ultimate locks down one enemy , perfect for deleting a fed marksman.">
+          <i class="bi bi-crosshair me-1 text-info"></i>Saber
+        </button>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-5" id="highlights">
+        <div class="section-col">
+        <h5 class="section-head">
+          <i class="bi bi-images me-1"></i>Gameplay Highlights
+        </h5>
+
+        <div id="mlbb_carousel" class="carousel slide mb-4" data-bs-ride="carousel" data-bs-interval="2500">
+          <div class="carousel-indicators">
+            <button type="button" data-bs-target="#mlbb_carousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#mlbb_carousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+            <button type="button" data-bs-target="#mlbb_carousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+            <button type="button" data-bs-target="#mlbb_carousel" data-bs-slide-to="3" aria-label="Slide 4"></button>
+          </div>
+          <div class="carousel-inner rounded">
+            <div class="carousel-item active">
+              <img class="d-block w-100" src="images/assasin.jpg" alt="Assassin gameplay"/>
+              <div class="carousel-caption">
+                <h5>Assassin Gameplay</h5>
+                <p>Strike fast, strike first</p>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <img class="d-block w-100" src="images/teamfight.jpg" alt="Team fight"/>
+              <div class="carousel-caption">
+                <h5>Team Fight</h5>
+                <p>Pick off the backline first</p>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <img class="d-block w-100" src="images/rank.jpg" alt="Ranked climb"/>
+              <div class="carousel-caption">
+                <h5>Ranked Climb</h5>
+                <p>Grinding toward Mythic Glory</p>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <img class="d-block w-100" src="images/objective.jpg" alt="Late game"/>
+              <div class="carousel-caption">
+                <h5>Late Game</h5>
+                <p>Objectives win matches</p>
+              </div>
+            </div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#mlbb_carousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#mlbb_carousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+          </button>
+        </div>
+
+        <div id="connect">
+          <h5 class="section-head">
+            <i class="bi bi-envelope-fill me-1"></i>Connect
+          </h5>
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <span data-bs-toggle="tooltip" data-bs-placement="top" title="That's me!" style="cursor:pointer;">
+              <img src=images/profile.jpg
+                style="width:80px;height:80px;object-fit:cover;border-radius:8px;border:2px solid #0dcaf0;"
+                alt="Profile"/>
+            </span>
+            <div>
+              <div class="fw-bold text-warning">Sang</div>
+              <div class="text-secondary small">Core Player</div>
+            </div>
+          </div>
+          <label for="inGameName" class="form-label text-secondary small">Team up: enter your in-game name or ID</label>
+          <div class="input-group">
+            <span class="input-group-text bg-secondary text-light border-0"><i class="bi bi-envelope-fill"></i></span>
+
+            <input type="text" class="form-control" id="inGameName" placeholder="Your in-game name or ID"/>
+            <span class="input-group-text bg-secondary text-light border-0"
+              data-bs-toggle="tooltip" data-bs-placement="top"
+              title="Enter your in-game name or ID to team up with Sang in ranked!" style="cursor:pointer; color: #0dcaf0;">
+              <i class="bi bi-question-circle text-info"></i>
+            </span>
+          </div>
+        </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-4" id="strategy">
+        <div class="section-col">
+        <h5 class="section-head">
+          <i class="bi bi-lightning-fill me-1"></i>Strategy Guide
+        </h5>
+
+        <div class="accordion accordion-flush" id="strategyAccordion">
+
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button" type="button"
+                data-bs-toggle="collapse" data-bs-target="#sc1"
+                aria-expanded="true" aria-controls="sc1">
+                <i class="bi bi-lightning-charge-fill me-2 text-info"></i>Early Game: Invade & Pressure
+              </button>
+            </h2>
+            <div id="sc1" class="accordion-collapse collapse show" data-bs-parent="#strategyAccordion">
+              <div class="accordion-body small">
+                Invade the enemy jungle at level 1 to steal buffs. Soyou and Lancelot benefit most from an early gold lead, use it to snowball mid lane before the enemy scales up.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button"
+                data-bs-toggle="collapse" data-bs-target="#sc2"
+                aria-expanded="false" aria-controls="sc2">
+                <i class="bi bi-crosshair me-2 text-info"></i>Mid Game: Target Priority
+              </button>
+            </h2>
+            <div id="sc2" class="accordion-collapse collapse" data-bs-parent="#strategyAccordion">
+              <div class="accordion-body small">
+                Always eliminate the enemy marksman or mage first. Saber's ultimate locks down one target, perfect for deleting a fed carry. Fredrinn can absorb damage while your team follows up.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button"
+                data-bs-toggle="collapse" data-bs-target="#sc3"
+                aria-expanded="false" aria-controls="sc3">
+                <i class="bi bi-patch-exclamation-fill me-2 text-info"></i>Patches: Adapt Fast
+              </button>
+            </h2>
+            <div id="sc3" class="accordion-collapse collapse" data-bs-parent="#strategyAccordion">
+              <div class="accordion-body small">
+                MLBB patches shift the meta constantly. When a hero gets nerfed, swap your build. The players who read patch notes and adapt first are the ones who climb fastest.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button"
+                data-bs-toggle="collapse" data-bs-target="#sc4"
+                aria-expanded="false" aria-controls="sc4">
+                <i class="bi bi-shield-fill-check me-2 text-info"></i>Late Game: Objectives
+              </button>
+            </h2>
+            <div id="sc4" class="accordion-collapse collapse" data-bs-parent="#strategyAccordion">
+              <div class="accordion-body small">
+                Assassins lose value in straight 5v5 brawls late game. Focus on vision, Lord timing, and isolating enemies in bushes rather than charging into grouped fights.
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="mt-3 p-3 border border-info rounded small text-secondary">
+          <strong class="text-info">New Feature: Offcanvas</strong><br/>
+          The Menu button in the navbar uses Bootstrap's Offcanvas component: a hidden panel that slides in from the side. I chose it because it saves screen space and works well on mobile. It uses data-bs-toggle="offcanvas" and data-bs-target to open, and data-bs-dismiss="offcanvas" to close when a link is clicked.
+        </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <div class="modal fade" id="aboutModal" tabindex="-1" aria-labelledby="aboutModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content bg-dark text-light border border-warning">
+        <div class="modal-header border-secondary">
+          <h5 class="modal-title text-warning" id="aboutModalLabel">
+            <i class="bi bi-person-circle me-2"></i>About Sang
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p>Hey! I'm <strong class="text-warning">Sang</strong>, an Assassin/Jungle main in Mobile Legends Bang Bang currently climbing through Mythic rank.</p>
+          <p>My main heroes are <strong class="text-info">Soyou, Lancelot, Fredrinn and Saber</strong>. What I love most about the game is reading the map, timing rotations, and keeping up with patches as the meta shifts.</p>
+          <p>This site is my personal MLBB hub: hero tips, strategy notes, and gameplay highlights all in one place.</p>
+        </div>
+        <div class="modal-footer border-secondary">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-warning text-dark fw-bold" data-bs-dismiss="modal">
+            <i class="bi bi-controller me-1"></i>Let's Play!
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer text-secondary text-center py-3 small">
+    <strong class="text-warning">Sang</strong> · Mobile Legends Bang Bang Hub · &copy; 2026
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'))
+      .forEach(function(el){ new bootstrap.Popover(el); });
+    [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+      .forEach(function(el){ new bootstrap.Tooltip(el); });
+  </script>
+
+</body>
+</html>
